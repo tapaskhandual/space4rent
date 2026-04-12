@@ -4,10 +4,7 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 enum class SpaceType {
-    PARKING,
-    WAREHOUSE,
-    OFFICE,
-    OTHER
+    PARKING, ROOM, HALL, OFFICE, STORAGE, OTHER
 }
 
 @Serializable
@@ -17,7 +14,15 @@ data class Space(
     val title: String,
     val description: String,
     val address: String,
-    val pricePerHour: Double,
+    val latitude: Double? = null,
+    val longitude: Double? = null,
+    val pricePerHour: Double? = null,
+    val pricePerDay: Double? = null,
+    val pricePerMonth: Double? = null,
     val type: SpaceType,
-    val imageUrl: String? = null
+    val amenities: List<String> = emptyList(),
+    val imageUrl: String? = null,
+    val rating: Float = 0f,
+    val reviewCount: Int = 0,
+    val isAvailable: Boolean = true
 )

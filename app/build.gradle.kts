@@ -58,6 +58,17 @@ dependencies {
     implementation(libs.okhttp)
     implementation(libs.okhttp.logging)
     implementation(libs.kotlinx.serialization.json)
+    
+    // Images
+    implementation(libs.coil.compose)
+
+    // Location & Maps
+    implementation(libs.play.services.location)
+    implementation(libs.osmdroid)
+
+    // Payments (RevenueCat)
+    implementation(libs.purchases)
+    implementation(libs.purchases.ui)
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)

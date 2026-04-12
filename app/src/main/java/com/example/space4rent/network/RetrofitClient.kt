@@ -6,9 +6,10 @@ import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
 import retrofit2.converter.kotlinx.serialization.asConverterFactory
+import java.util.concurrent.TimeUnit
 
 object RetrofitClient {
-    private const val BASE_URL = "https://your-app-on-render.com/api/" // Replace with your Render URL
+    private const val BASE_URL = "https://space4rent-backend.onrender.com/api/"
 
     private val json = Json {
         ignoreUnknownKeys = true
@@ -20,6 +21,10 @@ object RetrofitClient {
     }
 
     private val httpClient = OkHttpClient.Builder()
+        .addInterceptor(logging)
+        .connectTimeout(60, TimeUnit.SECONDS) // Increased for Render spin-up
+        .readTimeout(60, TimeUnit.SECONDS)
+        .writeTimeout(60, TimeUnit.SECONDS)
         .addInterceptor(logging)
         .build()
 
